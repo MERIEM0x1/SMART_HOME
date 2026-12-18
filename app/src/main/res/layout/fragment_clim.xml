@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#023047"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="❄️ Climatiseur"
+            android:textSize="26dp"
+            android:textColor="#FFB710"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="40dp"/>
+
+        <!-- Carte centrale pour la température -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="120dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center">
+
+                <!-- Affichage température -->
+                <TextView
+                    android:id="@+id/tvTemp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="24°C"
+                    android:textColor="#023047"
+                    android:textSize="48sp"
+                    android:textStyle="bold"
+                    android:layout_centerInParent="true" />
+
+                <!-- Emojis autour du cercle -->
+                <TextView
+                    android:id="@+id/iconMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="❄️"
+                    android:textSize="24sp"
+                    android:layout_alignParentTop="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="16dp"/>
+
+                <TextView
+                    android:id="@+id/iconFan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌀"
+                    android:textSize="24sp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:id="@+id/iconSwing"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌬️"
+                    android:textSize="24sp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="16dp"/>
+
+                <TextView
+                    android:id="@+id/iconPower"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" "
+                    android:textSize="24sp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="16dp"/>
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Contrôle température -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTempDown"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="132dp"
+                android:layout_height="56dp"
+                android:text="Temp - "
+                android:textColor="#FFFFFF"
+                app:strokeColor="#FFB710"
+                app:strokeWidth="2dp"
+                android:drawableLeft="@android:drawable/ic_media_previous"
+                android:drawableTint="#FFB710"/>
+
+            <Space
+                android:layout_width="16dp"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTempUp"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="132dp"
+                android:layout_height="56dp"
+                android:text="Temp + "
+                android:textColor="#FFFFFF"
+                app:strokeColor="#FFB710"
+                app:strokeWidth="2dp"
+                android:drawableLeft="@android:drawable/ic_media_next"
+                android:drawableTint="#FFB710"/>
+        </LinearLayout>
+
+        <!-- Boutons de contrôle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:elevation="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPower"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="éteindre/allumer"
+                android:textColor="#023047"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#FFB710"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMode"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="❄️ État: Auto"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"
+                app:strokeColor="#FFB710"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFan"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="🌀 Vitesse: Auto"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"
+                app:strokeColor="#FFB710"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSwing"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="🌬️ Mouvement de l'air"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"
+                app:strokeColor="#FFB710"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDisplay"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="🖥️ Afficher/Masquer l'écran"
+                android:textColor="#FFFFFF"
+                app:strokeColor="#FFB710"
+                android:layout_marginBottom="30dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
