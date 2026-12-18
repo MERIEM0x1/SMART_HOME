@@ -71,4 +71,4 @@ Un compte administrateur est défini dans `LoginActivity` ; il permet d'ajouter 
 
 ## Auteurs
 
-Projet réalisé par : _à compléter_
+Projet réalisé par : SEMIR Meriem
